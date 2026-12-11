@@ -24,7 +24,7 @@ print(duckdb.sql("""
 # - Most were flying into CLT and DFW, American's main hubs
 # - Departure delay was almost the same as arrival delay on every flight,
 #   so the delay happened before take-off, not in the air
-# Takeaway: these are extreme outliers, so averages would be misleading;
+#   Takeaway: these are extreme outliers, so averages would be misleading;
 #   use rates or medians when comparing airlines or airports
 
 # 3a. Checking the flights that left JFK and arrived more than 60 minutes late in the first month of 2025
