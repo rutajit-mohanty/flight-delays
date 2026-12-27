@@ -31,4 +31,26 @@ print(duckdb.sql("""
 # Note to self: cancelled and diverted flights have a NULL ArrDelay. Any comparison with NULL is not true,
 # so without the WHERE line they would all fall into ELSE and be labelled 'very late'.
 
-# Caution: 2025 only. Percentages calculated by hand from the counts above.
+# Caution: 2025 only. Percentages calculated in query 2.
+
+# 2. Same breakdown, but with SQL calculating each status' share of all flights. 
+print(duckdb.sql("""
+    WITH status_counts AS (
+        SELECT
+            CASE
+                WHEN ArrDelay < 0 THEN 'early'
+                WHEN ArrDelay < 15 THEN 'on time'
+                WHEN ArrDelay < 60 THEN 'late'
+                ELSE 'very late'
+            END AS arrival_status,
+            COUNT(*) AS number_of_flights
+        FROM read_parquet('data/interim/flights_2025.parquet')
+        WHERE Cancelled = 0 AND Diverted = 0
+        GROUP BY arrival_status
+    )
+    SELECT arrival_status, number_of_flights,
+        ROUND(number_of_flights * 100.0 / (SELECT SUM(number_of_flights) FROM status_counts), 1) AS pct
+    FROM status_counts
+    ORDER BY number_of_flights DESC
+"""))
+
