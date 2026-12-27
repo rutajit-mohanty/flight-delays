@@ -37,3 +37,4 @@ First look at 539,747 January flights using SQL (DuckDB). Queries are in `src/ai
 - [`src/first_look.py`](src/first_look.py): row count across all 12 months (7,001,619 flights)
 - [`src/practice.py`](src/practice.py): first SQL practice queries (JFK delays, longest delays)
 - [`src/airline_basics.py`](src/airline_basics.py): airline and airport comparisons behind the findings above
+- [`src/year_overview.py`](src/year_overview.py): flights per day by month and on-time departures by airport, full year 2025
